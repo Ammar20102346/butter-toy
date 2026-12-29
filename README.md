@@ -1,6 +1,7 @@
 # Butter Toy
 
 [![CI](https://github.com/Ammar20102346/butter-toy/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Ammar20102346/butter-toy/actions/workflows/ci.yml)
+[![Latest release](https://img.shields.io/github/v/release/Ammar20102346/butter-toy?color=FFD35C)](https://github.com/Ammar20102346/butter-toy/releases/latest)
 [![License: MIT](https://img.shields.io/badge/license-MIT-FFD35C.svg)](LICENSE)
 ![Platform: Wayland + Hyprland](https://img.shields.io/badge/platform-Wayland%20%2B%20Hyprland-5E81AC.svg)
 ![Rust](https://img.shields.io/badge/Rust-1.80%2B-DEA584.svg?logo=rust&logoColor=white)
@@ -565,8 +566,9 @@ Issues and pull requests are welcome — see [CONTRIBUTING.md](CONTRIBUTING.md) 
 [issue templates](https://github.com/Ammar20102346/butter-toy/issues/new/choose). Good
 starter areas: extra lightweight skins, packaging (AUR/Nix/distro), testing on other
 wlroots compositors, and documentation/preview polish. If Butter Toy makes you smile,
-starring the repo or sharing a short clip with `#Hyprland` genuinely helps other desktop
-tinkerers find it — no fake numbers or hype needed.
+starring the repo or sharing a short clip in
+[Show and tell](https://github.com/Ammar20102346/butter-toy/discussions/4) genuinely helps
+other desktop tinkerers find it — no fake numbers or hype needed.
 
 ## Removal
 
