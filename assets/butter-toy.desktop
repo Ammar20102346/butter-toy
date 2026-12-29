@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Butter Toy
+GenericName=Squishy desktop companion
+Comment=A soft, squishy butter pat companion for Hyprland/Wayland
+Exec=butter-toy toggle
+Icon=butter-toy
+Terminal=false
+Categories=Utility;
+Keywords=butter;toy;desktop;hyprland;wayland;fidget;
+StartupNotify=false

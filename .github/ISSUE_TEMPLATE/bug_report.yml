@@ -1,0 +1,73 @@
+name: Bug report
+description: Something is broken, offset, blurry, crashing or behaving unexpectedly.
+title: "[bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for testing Butter Toy! Please keep screenshots cropped to the toy where possible.
+  - type: input
+    id: version
+    attributes:
+      label: Butter Toy version / commit
+      placeholder: "0.1.0 or git commit hash"
+    validations:
+      required: true
+  - type: input
+    id: hyprland
+    attributes:
+      label: Hyprland version
+      description: Output of `hyprctl version | head -1`
+      placeholder: "Hyprland 0.57.2 ..."
+    validations:
+      required: true
+  - type: input
+    id: display
+    attributes:
+      label: Monitor setup
+      description: Resolution, scale and number of monitors (or "virtual output")
+      placeholder: "2560x1440 @ 1x, single monitor"
+    validations:
+      required: true
+  - type: dropdown
+    id: mode
+    attributes:
+      label: Mode
+      options:
+        - on-demand
+        - persistent
+        - not sure
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Start with `~/.local/bin/butter-toy toggle`
+        2. Drag fast to the left and stop while holding
+        3. ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected vs actual behaviour
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs / status (optional)
+      description: Output of `butter-toy status`; try `BUTTER_TOY_DEBUG=1 butter-toy run` for pointer traces.
+      render: text
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checks
+      options:
+        - label: I searched existing issues first.
+          required: true
+        - label: This happens with the latest `main` or release build.
+          required: true

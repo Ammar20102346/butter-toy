@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Setup, configuration & modes
+    url: https://github.com/Ammar20102346/butter-toy#readme
+    about: Install steps, Hyprland keybind snippets, on-demand vs persistent mode, config keys.
+  - name: Known limitations & measurements
+    url: https://github.com/Ammar20102346/butter-toy#limitations-and-honest-notes
+    about: Read this before reporting monitor hot-plug, packaging or audio questions.

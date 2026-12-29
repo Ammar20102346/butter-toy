@@ -1,0 +1,32 @@
+name: Feature idea
+description: Suggest a skin, interaction, packaging or polish improvement.
+title: "[idea] "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What would make the toy more fun, softer or more practical?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed behaviour
+      description: Describe how it should look/feel and how it should be triggered.
+    validations:
+      required: true
+  - type: textarea
+    id: constraints
+    attributes:
+      label: Keeping it lightweight (optional)
+      description: |
+        Butter Toy aims to stay event-driven, allocation-free in the hot path, and settle to
+        zero CPU/GPU when idle. Any ideas on keeping your feature within that budget?
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checks
+      options:
+        - label: I searched existing issues and the README limitations first.
+          required: true

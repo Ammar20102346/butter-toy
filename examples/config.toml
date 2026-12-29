@@ -1,0 +1,26 @@
+# Butter Toy configuration — copy to ~/.config/butter-toy/config.toml
+# Every key is optional; these are the built-in defaults.
+
+# "on-demand": toggle summons/dismisses; the process exits when dismissed.
+# "persistent": stays resident once launched and rests in the bottom-right nook.
+mode = "on-demand"
+
+# "classic" (kawaii butter pat), "minimal" (no face), "melty" (soft blob).
+skin = "classic"
+
+# false remembers mute across restarts.
+sound = true
+
+# Master gain for the quiet synthesized effects, 0.0 - 1.0.
+volume = 0.55
+
+# Persistent mode: seconds of inactivity before tucking away. 0 disables.
+idle_tuck_secs = 12
+
+# Optional wl_output name (for example "HDMI-A-1" or "DP-1").
+# Empty or "auto" lets the compositor place it on the active monitor.
+output = ""
+
+# Forgiving touch halo around the butter in logical pixels (0-96).
+# 40 px is about 1 cm on a 27" 2560x1440 monitor; 0 = exact silhouette only.
+hit_margin = 40
