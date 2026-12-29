@@ -391,6 +391,15 @@ overlay to a named output (falls back to the active output if missing). Without 
 the layer surface is created with no explicit output so Hyprland places it on the currently
 active/focused monitor at launch.
 
+### Shell completions
+
+From the repository root, choose the setup for your shell. Completions work
+without a running toy or Wayland session.
+
+- **Bash** — run `source contrib/completions/butter-toy.bash` (use an absolute path in `~/.bashrc`).
+- **Zsh** — add `fpath=(/absolute/path/to/butter-toy/contrib/completions $fpath)` to `~/.zshrc` before `autoload -Uz compinit && compinit`.
+- **Fish** — copy `contrib/completions/butter-toy.fish` into `~/.config/fish/completions/` and start a new shell.
+
 ## Performance and resource usage
 
 Design choices that keep it light:

@@ -1,0 +1,32 @@
+#compdef butter-toy
+
+local -a commands
+commands=(run toggle summon wake hide rest dismiss quit exit status skin mute unmute
+          toggle-mute mode preview help version -h --help -V --version)
+if (( CURRENT == 2 )); then
+    _describe 'command' commands
+    return
+fi
+
+local command_name=$words[2]
+shift words
+(( CURRENT-- ))
+case $command_name in
+    skin) _arguments '1:skin:(classic minimal melty next prev previous)' ;;
+    mute) _arguments '1:mute:(on off toggle true false 1 0)' ;;
+    mode) _arguments '1:mode:(on-demand persistent)' ;;
+    run|toggle)
+        _arguments \
+            '--mode=[launch mode]:mode:(on-demand persistent)' \
+            '--skin=[initial skin]:skin:(classic minimal melty)' \
+            '--muted[start muted]' '--no-sound[disable sound]' '--sound[enable sound]' \
+            '--volume=[effect volume]:volume (0 to 1)' \
+            '--idle-tuck=[idle delay]:seconds' '--output=[monitor]:output name' \
+            '--awake[start visible]' ;;
+    preview)
+        _arguments \
+            '--skin=[preview skin]:skin:(classic minimal melty)' \
+            '--state=[preview state]:state:(idle press drag fly rest waking happy jelly whirl menu)' \
+            '--menu[show context menu]' \
+            '(-o --out)'{-o,--out}'[write preview PNG]:file:_files' ;;
+esac
