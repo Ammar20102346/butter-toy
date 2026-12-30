@@ -10,9 +10,11 @@ if [[ $(complete -p butter-toy) == *"-o filenames"* ]]; then
 fi
 
 tmp=$(mktemp -d)
-trap 'rm -f "$tmp/sample file.png"; rmdir "$tmp"' EXIT
+trap 'rmdir "$tmp/subdir"; rm -f "$tmp/sample file.png"; rmdir "$tmp"' EXIT
 cd "$tmp"
 touch 'sample file.png'
+mkdir subdir
+HOME=$PWD
 
 check() {
     local expected=$1
@@ -43,3 +45,15 @@ check --mode run --mo
 COMP_WORDBREAKS=${COMP_WORDBREAKS//=/}
 check --skin=classic run --skin=cl
 check '--out=sample file.png' preview --out=sam
+
+check --out=subdir/ preview --out=sub
+check -o=subdir/ preview -o=sub
+check '~/sample file.png' preview --out '~/sam'
+
+# Exercise the Bash 3 fallback without depending on Readline's dequoting.
+_butter_toy_quote_path '"sample fi' 'sample file.png'
+[[ $REPLY == 'sample file.png' ]]
+_butter_toy_quote_path "'sample fi" 'sample file.png'
+[[ $REPLY == 'sample file.png' ]]
+_butter_toy_quote_path '~/sam' '~/sample file.png'
+[[ $REPLY == '~/sample\ file.png' ]]

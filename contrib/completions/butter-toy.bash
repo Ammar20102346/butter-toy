@@ -1,3 +1,19 @@
+# Bash 3 has no compopt. Escape only what is special in the current quote.
+_butter_toy_quote_path() {
+    local file=$2
+    case $1 in
+        \"*)
+            file=${file//\\/\\\\}
+            file=${file//\"/\\\"}
+            file=${file//\$/\\\$}
+            file=${file//\`/\\\`} ;;
+        \'*) file=${file//\'/\'\\\'\'} ;;
+        '~/'*) printf -v file '~/%q' "${file:2}" ;;
+        *) printf -v file '%q' "$file" ;;
+    esac
+    REPLY=$file
+}
+
 _butter_toy() {
     local cur=${COMP_WORDS[COMP_CWORD]} prev=${COMP_WORDS[COMP_CWORD-1]}
     local command=${COMP_WORDS[1]} choices prefix=
@@ -27,15 +43,25 @@ _butter_toy() {
             --mode) choices='on-demand persistent' ;;
             --state) choices='idle press drag fly rest waking happy jelly whirl menu' ;;
             --out|-o)
-                local file quote=false
-                # Bash 3 lacks compopt, so quote paths ourselves in Readline.
+                local file path REPLY fallback=false
+                # Readline replaces only the text inside an open quote.
+                case $cur in \"*|\'*) prefix= ;; esac
                 if [[ $- == *i* ]] && ! compopt -o filenames 2>/dev/null; then
-                    quote=true
+                    fallback=true
                 fi
                 while IFS= read -r file; do
-                    if [[ $quote == true ]]; then
-                        [[ -d $file ]] && file+=/
-                        printf -v file '%q' "$file"
+                    path=$file
+                    [[ $path == '~/'* ]] && path=$HOME/${path:2}
+                    # Readline cannot stat a candidate prefixed with --out=.
+                    if [[ -d $path && ( -n $prefix || $fallback == true ) ]]; then
+                        file=${file%/}/
+                        if [[ $- == *i* && $fallback == false ]]; then
+                            compopt -o nospace
+                        fi
+                    fi
+                    if [[ $fallback == true ]]; then
+                        _butter_toy_quote_path "$cur" "$file"
+                        file=$REPLY
                     fi
                     COMPREPLY+=("$prefix$file")
                 done < <(compgen -f -- "$cur")
@@ -50,5 +76,13 @@ _butter_toy() {
         esac
     fi
     COMPREPLY=( $(compgen -P "$prefix" -W "$choices" -- "$cur") )
+    if [[ $- == *i* && ${#COMPREPLY[@]} == 1 ]] && ! type -t compopt >/dev/null; then
+        COMPREPLY[0]+=' '
+    fi
 }
-complete -F _butter_toy butter-toy
+if type -t compopt >/dev/null; then
+    complete -F _butter_toy butter-toy
+else
+    # Bash 3 cannot turn off the trailing space for directories per completion.
+    complete -o nospace -F _butter_toy butter-toy
+fi
