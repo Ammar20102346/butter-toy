@@ -1,6 +1,6 @@
 _butter_toy() {
     local cur=${COMP_WORDS[COMP_CWORD]} prev=${COMP_WORDS[COMP_CWORD-1]}
-    local command=${COMP_WORDS[1]} choices
+    local command=${COMP_WORDS[1]} choices prefix=
     COMPREPLY=()
     if (( COMP_CWORD == 1 )); then
         choices='run toggle summon wake hide rest dismiss quit exit status skin mute unmute toggle-mute mode preview help version -h --help -V --version'
@@ -12,6 +12,16 @@ _butter_toy() {
             *) return 0 ;;
         esac
     else
+        # Bash may split --key=value into three words or keep it intact.
+        if [[ $prev == '=' ]] && (( COMP_CWORD >= 4 )); then
+            prev=${COMP_WORDS[COMP_CWORD-2]}
+        elif [[ $cur == '=' ]]; then
+            cur=
+        elif [[ $cur == -*=* ]]; then
+            prev=${cur%%=*}
+            cur=${cur#*=}
+            [[ $COMP_WORDBREAKS == *'='* ]] || prefix="$prev="
+        fi
         case $prev in
             --skin) choices='classic minimal melty' ;;
             --mode) choices='on-demand persistent' ;;
@@ -19,9 +29,8 @@ _butter_toy() {
             --out|-o)
                 local file
                 while IFS= read -r file; do
-                    COMPREPLY+=("$file")
+                    COMPREPLY+=("$prefix$file")
                 done < <(compgen -f -- "$cur")
-                type compopt &>/dev/null && compopt -o filenames
                 return 0 ;;
             --volume|--idle-tuck|--output) return 0 ;;
             *)
@@ -32,6 +41,6 @@ _butter_toy() {
                 esac ;;
         esac
     fi
-    COMPREPLY=( $(compgen -W "$choices" -- "$cur") )
+    COMPREPLY=( $(compgen -P "$prefix" -W "$choices" -- "$cur") )
 }
-complete -F _butter_toy butter-toy
+complete -o filenames -F _butter_toy butter-toy
