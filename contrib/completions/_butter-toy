@@ -28,5 +28,5 @@ case $command_name in
             '--skin=[preview skin]:skin:(classic minimal melty)' \
             '--state=[preview state]:state:(idle press drag fly rest waking happy jelly whirl menu)' \
             '--menu[show context menu]' \
-            '(-o --out)'{-o,--out}'[write preview PNG]:file:_files' ;;
+            '(-o --out)'{-o,--out}'=[write preview PNG]:file:_files' ;;
 esac

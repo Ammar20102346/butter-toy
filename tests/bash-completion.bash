@@ -3,6 +3,12 @@
 set -e
 source "$(dirname "$0")/../contrib/completions/butter-toy.bash"
 
+# Global filename mode appends a slash when a command or skin names a directory.
+if [[ $(complete -p butter-toy) == *"-o filenames"* ]]; then
+    echo 'Only output paths should use filename completion' >&2
+    exit 1
+fi
+
 tmp=$(mktemp -d)
 trap 'rm -f "$tmp/sample file.png"; rmdir "$tmp"' EXIT
 cd "$tmp"

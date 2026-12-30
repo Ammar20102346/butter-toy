@@ -27,8 +27,16 @@ _butter_toy() {
             --mode) choices='on-demand persistent' ;;
             --state) choices='idle press drag fly rest waking happy jelly whirl menu' ;;
             --out|-o)
-                local file
+                local file quote=false
+                # Bash 3 lacks compopt, so quote paths ourselves in Readline.
+                if [[ $- == *i* ]] && ! compopt -o filenames 2>/dev/null; then
+                    quote=true
+                fi
                 while IFS= read -r file; do
+                    if [[ $quote == true ]]; then
+                        [[ -d $file ]] && file+=/
+                        printf -v file '%q' "$file"
+                    fi
                     COMPREPLY+=("$prefix$file")
                 done < <(compgen -f -- "$cur")
                 return 0 ;;
@@ -43,4 +51,4 @@ _butter_toy() {
     fi
     COMPREPLY=( $(compgen -P "$prefix" -W "$choices" -- "$cur") )
 }
-complete -o filenames -F _butter_toy butter-toy
+complete -F _butter_toy butter-toy
