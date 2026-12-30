@@ -43,7 +43,15 @@ _butter_toy() {
             --mode) choices='on-demand persistent' ;;
             --state) choices='idle press drag fly rest waking happy jelly whirl menu' ;;
             --out|-o)
-                local file path REPLY fallback=false
+                local file path REPLY fallback=false retained= lookup=$cur
+                # In subdir/"sam, Readline keeps subdir/ outside the replacement.
+                case $cur in
+                    */\"*\"*|*/\'*\'*) ;; # Already closed.
+                    */\"*|*/\'*)
+                        retained=${cur%%[\"\']*}
+                        cur=${cur#"$retained"}
+                        lookup=$retained${cur:1} ;;
+                esac
                 # Readline replaces only the text inside an open quote.
                 case $cur in \"*|\'*) prefix= ;; esac
                 if [[ $- == *i* ]] && ! compopt -o filenames 2>/dev/null; then
@@ -59,12 +67,13 @@ _butter_toy() {
                             compopt -o nospace
                         fi
                     fi
+                    file=${file#"$retained"}
                     if [[ $fallback == true ]]; then
                         _butter_toy_quote_path "$cur" "$file"
                         file=$REPLY
                     fi
                     COMPREPLY+=("$prefix$file")
-                done < <(compgen -f -- "$cur")
+                done < <(compgen -f -- "$lookup")
                 return 0 ;;
             --volume|--idle-tuck|--output) return 0 ;;
             *)

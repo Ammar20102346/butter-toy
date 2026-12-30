@@ -10,10 +10,11 @@ if [[ $(complete -p butter-toy) == *"-o filenames"* ]]; then
 fi
 
 tmp=$(mktemp -d)
-trap 'rmdir "$tmp/subdir"; rm -f "$tmp/sample file.png"; rmdir "$tmp"' EXIT
+trap 'rm -f "$tmp/sample file.png" "$tmp/subdir/sample nested.png"; rmdir "$tmp/subdir" "$tmp"' EXIT
 cd "$tmp"
 touch 'sample file.png'
 mkdir subdir
+touch 'subdir/sample nested.png'
 HOME=$PWD
 
 check() {
@@ -31,6 +32,8 @@ check() {
 for separator in space equals; do
     sep=()
     if [[ $separator == equals ]]; then sep=('='); fi
+    check 'sample nested.png' preview --out "${sep[@]}" 'subdir/"sam'
+    check 'sample nested.png' preview -o "${sep[@]}" "subdir/'sam"
     check classic run --skin "${sep[@]}" cl
     check persistent toggle --mode "${sep[@]}" per
     check whirl preview --state "${sep[@]}" wh
@@ -46,6 +49,7 @@ COMP_WORDBREAKS=${COMP_WORDBREAKS//=/}
 check --skin=classic run --skin=cl
 check '--out=sample file.png' preview --out=sam
 
+check 'sample nested.png' preview '--out=subdir/"sam'
 check --out=subdir/ preview --out=sub
 check -o=subdir/ preview -o=sub
 check '~/sample file.png' preview --out '~/sam'
