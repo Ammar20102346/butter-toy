@@ -60,8 +60,8 @@ _butter_toy() {
                 while IFS= read -r file; do
                     path=$file
                     [[ $path == '~/'* ]] && path=$HOME/${path:2}
-                    # Readline cannot stat a candidate prefixed with --out=.
-                    if [[ -d $path && ( -n $prefix || $fallback == true ) ]]; then
+                    # Readline cannot stat replies with an option prefix or a trimmed directory.
+                    if [[ -d $path && ( -n $prefix || -n $retained || $fallback == true ) ]]; then
                         file=${file%/}/
                         if [[ $- == *i* && $fallback == false ]]; then
                             compopt -o nospace
